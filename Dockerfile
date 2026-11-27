@@ -16,10 +16,10 @@ RUN curl -fsSL https://nodesource.com | bash - \
 WORKDIR /app
 COPY . .
 
-# Installer les dépendances PHP et compiler le front-end
+# Installer les dépendances et compiler les fichiers CSS/JS
 RUN composer install --optimize-autoloader --no-interaction --no-dev
 RUN npm ci && php artisan wayfinder:generate && npm run build
 
 EXPOSE 8080
 
-CMD php artisan migrate --force && php artisan optimize && php artisan serve --host=0.0.0.0 --port=
+CMD php artisan migrate --force && php artisan config:cache && php artisan route:cache && php artisan view:cache && php artisan serve --host=0.0.0.0 --port=8080
