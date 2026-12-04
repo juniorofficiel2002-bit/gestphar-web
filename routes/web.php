@@ -7,12 +7,12 @@ use Illuminate\Support\Facades\Route;
 // ROUTES PUBLIQUES (sans authentification)
 // ============================================
 
-// Page d'accueil → redirige vers login ou dashboard
+// ✅ Page d'accueil → redirige vers login ou dashboard (nommée 'home')
 Route::get('/', function () {
     return auth()->check()
         ? redirect('/dashboard')
         : redirect('/login');
-});
+})->name('home');
 
 // Page de réinitialisation de licence (publique)
 Route::get('/reinitialiser', [LicenseResetController::class, 'show'])
@@ -40,4 +40,3 @@ Route::middleware(['auth'])->group(function () {
 // ============================================
 // ROUTES ADMIN (Filament gère /admin automatiquement)
 // ============================================
-// Rien à ajouter ici, Filament gère ses propres routes
