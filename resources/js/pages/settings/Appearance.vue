@@ -1,15 +1,13 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
-import AppearanceTabs from '@/components/AppearanceTabs.vue';
 import Heading from '@/components/Heading.vue';
-import { edit } from '@/routes/appearance';
 
 defineOptions({
     layout: {
         breadcrumbs: [
             {
                 title: 'Appearance settings',
-                href: edit(),
+                href: '/settings/appearance',
             },
         ],
     },
@@ -24,9 +22,12 @@ defineOptions({
     <div class="space-y-6">
         <Heading
             variant="small"
-            title="Appearance settings"
-            description="Update the appearance settings for your account"
+            title="Appearance"
+            description="Update your account's appearance settings"
         />
-        <AppearanceTabs />
+
+        <p class="text-sm text-muted-foreground">
+            Les paramètres d'apparence seront bientôt disponibles.
+        </p>
     </div>
 </template>

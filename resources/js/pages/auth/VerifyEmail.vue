@@ -5,7 +5,12 @@ import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import AuthLayout from '@/layouts/AuthLayout.vue';
 import { logout } from '@/routes';
-import { send } from '@/routes/verification';
+// import { send } from '@/routes/verification';
+
+// Stub temporaire (Wayfinder ne génère pas cette route)
+const send = {
+    form: () => ({ action: '/email/verification-notification', method: 'post' }),
+};
 
 defineProps<{
     status?: string;

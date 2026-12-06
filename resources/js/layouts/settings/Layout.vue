@@ -5,10 +5,15 @@ import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import { toUrl } from '@/lib/utils';
-import { edit as editAppearance } from '@/routes/appearance';
-import { edit as editProfile } from '@/routes/profile';
-import { edit as editSecurity } from '@/routes/security';
+// import { edit as editAppearance } from '@/routes/appearance';
+// import { edit as editProfile } from '@/routes/profile';
+// import { edit as editSecurity } from '@/routes/security';
 import type { NavItem } from '@/types';
+
+// Stubs temporaires (Wayfinder ne génère pas ces routes)
+const editProfile = () => '/settings/profile';
+const editSecurity = () => '/settings/security';
+const editAppearance = () => '/settings/appearance';
 
 const sidebarNavItems: NavItem[] = [
     {
